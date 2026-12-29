@@ -10,3 +10,5 @@ Flutter + Firebase starter (Android, iOS).
     flutter run
     firebase deploy --only firestore:rules --project final-31649
 
+## exam starter
+ exam starter represnts initial flutterfire configuration and firestore setup 
