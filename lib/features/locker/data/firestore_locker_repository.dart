@@ -5,9 +5,10 @@ import '../domain/locker_repository.dart';
 import 'locker_model.dart';
 
 class FirestoreLockerRepository implements Lockerrepository {
-  final FirebaseFirestore db;
+   
+   final FirebaseFirestore db;
 
-  FirestoreLockerRepository(this.db);
+FirestoreLockerRepository(this.db);
 
   @override
   Stream<List<Locker>> watchLockers() {
@@ -16,7 +17,7 @@ class FirestoreLockerRepository implements Lockerrepository {
           .orderBy('lockernumber')
            .snapshots()
             .map((snap) {
-      final list = <Locker>[];
+     final list = <Locker>[];
        for (final doc in snap.docs) {
         list.add(Lockermodel.fromMap(doc.id, doc.data()));
       }
