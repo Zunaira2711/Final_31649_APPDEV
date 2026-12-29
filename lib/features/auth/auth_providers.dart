@@ -2,19 +2,18 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
-  return FirebaseAuth.instance;
+    return FirebaseAuth.instance;
 });
 
-final authStateProvider = StreamProvider<User?>((ref) {
-  return ref.watch(firebaseAuthProvider).authStateChanges();
+final authStateProvider = StreamProvider<User?>((ref) {return ref.watch(firebaseAuthProvider).authStateChanges();
 });
 
 class AuthController {
   final FirebaseAuth _auth;
-  AuthController(this._auth);
+   AuthController(this._auth);
 
   Future<void> signIn(String email, String password) async {
-  await _auth.signInWithEmailAndPassword(
+await _auth.signInWithEmailAndPassword(
       email: email.trim(),
          password: password,
     );
