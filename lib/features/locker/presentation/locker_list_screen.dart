@@ -5,9 +5,9 @@ import '../domain/locker_entity.dart';
 import 'locker_detail_screen.dart';
 import 'lockers_providers.dart';
 
-class LockerListScreen extends ConsumerWidget {
+class Lockerlistscreen extends ConsumerWidget {
   final String uid;
-  const LockerListScreen({super.key, required this.uid});
+  const Lockerlistscreen({super.key, required this.uid});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
