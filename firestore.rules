@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /lockers/{lockerId} {
+      allow read: if request.auth != null;
+
+      allow create: if false;
+      allow delete: if false;
+
+      allow update: if request.auth != null
+        && request.resource.data.lockerNumber == resource.data.lockerNumber
+        && request.resource.data.status in ['available', 'booked']
+        && (
+          (
+            resource.data.status == 'available'
+            && request.resource.data.status == 'booked'
+            && request.resource.data.bookedBy == request.auth.uid
+          )
+          ||
+          (
+            resource.data.status == 'booked'
+            && resource.data.bookedBy == request.auth.uid
+            && request.resource.data.status == 'available'
+            && request.resource.data.bookedBy == null
+          )
+        );
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+  }
+}
+
