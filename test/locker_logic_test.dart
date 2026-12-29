@@ -7,14 +7,14 @@ import 'package:exam_starter/features/locker/presentation/lockers_providers.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class testlockerrepository extends Mock implements Lockerrepository {}
+class Testlockerrepository extends Mock implements Lockerrepository {}
 
 void main() {
-  late testlockerrepository repo;
+  late Testlockerrepository repo;
   late LockerActionNotifier notifier;
 
   setUp(() {
-    repo = testlockerrepository();
+    repo = Testlockerrepository();
       notifier = LockerActionNotifier(
       Booklockerusecase(repo),
         Releaselockerusecase(repo),
